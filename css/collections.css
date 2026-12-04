@@ -11,6 +11,8 @@
 .wall-cover { display: block; position: relative; min-width: 0; background: var(--surface-raised); color: var(--text); text-decoration: none; }
 .wall-cover img { display: block; width: 100%; height: auto; }
 .wall-cover__fallback { display: none; }
+.wall-cover__title { display: grid; place-items: center; height: 100%; min-height: 5rem; padding: 12px; text-align: center; overflow-wrap: anywhere; }
+.collection-reading__heading > div:only-child { grid-column: 1 / -1; }
 .wall-cover.is-broken img { visibility: hidden; }
 .wall-cover.is-broken .wall-cover__fallback { position: absolute; inset: 0; display: grid; place-content: center; padding: 14px; font-size: 14px; overflow-wrap: anywhere; }
 .collection-gallery .collection-empty { margin: 0; min-height: 50vh; display: grid; place-content: center; padding: 40px 24px; font-size: 15px; }

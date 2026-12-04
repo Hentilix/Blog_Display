@@ -137,7 +137,7 @@
         }
         included.add(tile.index);
         const img = cover.querySelector('img');
-        if (nearby.has(tile.index)) img.loading = 'eager';
+        if (img && nearby.has(tile.index)) img.loading = 'eager';
         segment.appendChild(cover);
       });
       fragment.appendChild(segment);
