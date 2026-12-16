@@ -30,6 +30,7 @@
   }]));
   let active, hovered, showTimer, closeTimer, resizeFrame, saved = readPosition();
   let previousScrollTop = 0;
+  let restoredByKeyboard = false;
   let requestedKey = new URL(location.href).searchParams.get('item');
 
   function hidePreview() {
@@ -161,6 +162,7 @@
     if (event.target === viewport && event.propertyName === 'height' && hovered) showPreview(hovered);
   });
   function setNavigationCollapsed(collapsed) {
+    if (collapsed) restoredByKeyboard = false;
     collapsed = Boolean(collapsed && active?.sources.length && !navigation?.classList.contains('is-open'));
     if (root.classList.contains('wall-nav-collapsed') === collapsed) return;
     root.classList.toggle('wall-nav-collapsed', collapsed);
@@ -168,6 +170,7 @@
     sizeViewport();
   }
   // Use input direction: wrapping a repeated segment is not an upward gesture.
+  viewport.addEventListener('pointerdown', () => { restoredByKeyboard = false; }, {passive: true});
   viewport.addEventListener('wheel', event => {
     if (!event.ctrlKey && Math.abs(event.deltaY) > Math.max(2, Math.abs(event.deltaX))) setNavigationCollapsed(event.deltaY > 0);
   }, {passive: true});
@@ -183,7 +186,11 @@
     setNavigationCollapsed(delta > 0);
   }, {passive: true});
   document.addEventListener('keydown', event => {
-    if (event.key === 'Tab' || event.key === 'Escape') setNavigationCollapsed(false);
+    if (event.key === 'Tab' || event.key === 'Escape') {
+      // A native PageDown scroll can still be in flight after the user restores the toolbar.
+      restoredByKeyboard = true;
+      setNavigationCollapsed(false);
+    }
     if (!viewport.contains(event.target)) return;
     if (['ArrowDown', 'PageDown', 'End'].includes(event.key) || (event.key === ' ' && !event.shiftKey)) setNavigationCollapsed(true);
     if (['ArrowUp', 'PageUp', 'Home'].includes(event.key) || (event.key === ' ' && event.shiftKey)) setNavigationCollapsed(false);
@@ -215,7 +222,7 @@
     const top = viewport.scrollTop;
     // Scrollbar drags have no wheel event; focus scrolling is handled by the key listeners.
     const focusMoved = document.activeElement?.matches('.wall-cover:focus-visible');
-    if (!focusMoved && Math.abs(top - previousScrollTop) > 2) setNavigationCollapsed(top > previousScrollTop);
+    if (!restoredByKeyboard && !focusMoved && Math.abs(top - previousScrollTop) > 2) setNavigationCollapsed(top > previousScrollTop);
     if (top < period - 1 || top >= period * 2 + 1) viewport.scrollTop = wrapOffset(top, period);
     previousScrollTop = viewport.scrollTop;
     active.offset = wrapOffset(viewport.scrollTop, period) - period;

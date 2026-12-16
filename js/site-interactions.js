@@ -1,7 +1,6 @@
 (() => {
   const root = document.documentElement;
   const themeButton = document.getElementById("theme-toggle");
-  const themeIcon = themeButton?.querySelector(".theme-toggle__icon");
   const transitionStatus = document.getElementById("theme-transition-status");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -27,7 +26,6 @@
       themeButton.setAttribute("aria-pressed", String(isDark));
       themeButton.setAttribute("aria-label", label);
       themeButton.title = label;
-      if (themeIcon) themeIcon.textContent = isDark ? "☾" : "☀";
     }
 
     if (persist) {
@@ -150,7 +148,7 @@
   let lastSpawn = 0;
   let animationFrame = 0;
   const stars = [];
-  const interactiveSelector = "a, button, [role='button'], input[type='button'], input[type='submit'], .post-preview, .collection-card";
+  const interactiveSelector = "a, button, summary, [role='button'], input[type='button'], input[type='submit'], .post-preview, .collection-card";
   const textEntrySelector = "iframe, textarea, [contenteditable='true'], input:not([type='button']):not([type='submit']):not([type='reset']):not([type='checkbox']):not([type='radio']):not([type='range'])";
 
   function resizeCanvas() {
@@ -196,7 +194,7 @@
 
   function animate() {
     context.clearRect(0, 0, width, height);
-    context.fillStyle = getComputedStyle(root).getPropertyValue("--accent-strong").trim() || "#1769c2";
+    context.fillStyle = getComputedStyle(root).getPropertyValue("--accent-strong").trim();
 
     for (let index = stars.length - 1; index >= 0; index -= 1) {
       const star = stars[index];

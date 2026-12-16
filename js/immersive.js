@@ -8,8 +8,6 @@
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
   if (nav && menuButton && links) {
-    root.classList.add('nav-enhanced');
-    menuButton.hidden = false;
     function closeMenu(restoreFocus = false) {
       menuButton.setAttribute('aria-expanded', 'false');
       links.classList.remove('is-open');
@@ -137,7 +135,7 @@
       drop.y += speed * dt; drop.x += (12 + smoothX * 32) * dt;
       if (drop.y > height + 30) { drop.y = -30; drop.x = Math.random() * width; }
       if (drop.x > width) drop.x = 0;
-      ctx.strokeStyle = `rgba(${dark ? '200,230,218' : '35,73,62'},${.035 + drop.depth * .07})`;
+      ctx.strokeStyle = `rgba(${dark ? '210,226,255' : '46,78,128'},${.035 + drop.depth * .07})`;
       ctx.beginPath(); ctx.moveTo(drop.x, drop.y);
       ctx.lineTo(drop.x + 2 + smoothX * 3, drop.y + 8 + drop.depth * 14); ctx.stroke();
     }
@@ -151,7 +149,7 @@
     for (const ring of rings) {
       ring.age += dt;
       const opacity = ring.pointer ? .3 * (1 - ring.age / 2) : .1 * Math.sin(Math.PI * Math.min(ring.age / 3.6, 1));
-      ctx.strokeStyle = `rgba(${dark ? '190,225,210' : '32,70,59'},${Math.max(0, opacity)})`;
+      ctx.strokeStyle = `rgba(${dark ? '224,233,255' : '36,64,112'},${Math.max(0, opacity)})`;
       ctx.beginPath(); ctx.ellipse(ring.x, ring.y, (ring.pointer ? 14 : 4) + ring.age * (ring.pointer ? 30 : 18), (ring.pointer ? 6 : 1) + ring.age * (ring.pointer ? 16 : 4), 0, 0, Math.PI * 2); ctx.stroke();
     }
     frame = requestAnimationFrame(draw);

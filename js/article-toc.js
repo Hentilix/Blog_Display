@@ -43,6 +43,9 @@
     item.appendChild(link);
     const level = Number(heading.tagName.slice(1));
     while (stack.at(-1).level >= level) stack.pop();
+    // Reflect the directory's actual depth under the post title, even if a source skips a level.
+    const depth = Math.min(6, stack.length + 1);
+    if (depth !== level && !heading.hasAttribute('aria-level')) heading.setAttribute('aria-level', depth);
     const parent = stack.at(-1);
     if (!parent.list) {
       parent.list = document.createElement('ul');

@@ -1,14 +1,13 @@
 .search-page {
-  width: min(775px, calc(100% - 40px));
+  width: var(--reading-width);
   margin: 0 auto;
-  padding: 145px 0 90px;
-  min-height: 70svh;
+  padding: 64px 0 90px;
   font-family: var(--font-body);
   --pf-text: var(--text);
   --pf-text-secondary: var(--text-muted);
   --pf-text-muted: var(--text-muted);
   --pf-background: var(--page-bg);
-  --pf-border: var(--border);
+  --pf-border: var(--text-muted);
   --pf-border-focus: var(--accent-strong);
   --pf-hover: var(--surface-raised);
   --pf-mark: var(--accent-strong);
@@ -24,22 +23,24 @@
   --pf-skeleton-shine: var(--surface);
   --pf-shadow-sm: none;
 }
-.search-page h1 { margin: 0 0 18px; font-size: clamp(32px, 5vw, 46px); font-weight: 500; }
-.search-page__intro { margin: 0 0 32px; color: var(--text-muted); }
+.search-page h1 { margin: 0 0 16px; font: 600 clamp(30px, 3.5vw, 42px)/1.45 var(--font-journal); }
+.search-page__intro { margin: 0 0 28px; font-size: 16px; color: var(--text-muted); line-height: 1.8; }
 .search-page pagefind-summary { display: block; margin: 24px 0 8px; }
 /* Pagefind protects its defaults with three ID-level selectors. These scoped
    overrides keep results in the blog's flat reading layout. */
 .search-page .pf-result { padding: 24px 0 !important; border-bottom: 1px solid var(--border) !important; }
 .search-page .pf-result-card { padding: 0 !important; border: 0 !important; border-radius: 0 !important; }
-.search-page .pf-result-title { line-height: 1.6 !important; }
+.search-page .pf-result-title { font-family: var(--font-display) !important; font-weight: 600 !important; line-height: 1.6 !important; }
 .search-page .pf-heading-chip { padding: 12px 0 !important; border: 0 !important; border-radius: 0 !important; font-size: 16px !important; }
 .search-page .pf-heading-excerpt { font-size: 15px !important; }
 .search-page :is(.pf-result-excerpt, .pf-heading-excerpt) { line-height: 1.9 !important; white-space: normal !important; display: block !important; }
 .search-page :is(.pf-result-title, .pf-result-excerpt, .pf-heading-link, .pf-heading-excerpt) { overflow-wrap: anywhere !important; }
-.search-page mark { color: var(--accent-strong) !important; background: var(--surface-raised) !important; }
+.search-page mark { color: var(--text) !important; background: var(--surface-raised) !important; border-bottom: 2px solid var(--sun); }
 .search-page .pf-error,
 .search-page #search[data-state="error"] :is(pagefind-summary, pagefind-results) { display: none !important; }
 .search-retry { color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 10px 18px; }
 @media (max-width: 600px) {
-  .search-page { padding-top: 112px; --pf-result-title-font-size: 19px; }
+  .search-page { padding-top: 34px; --pf-result-title-font-size: 19px; }
+  .search-page h1 { font-size: 28px; }
+  .search-page__intro { font-size: 15px; }
 }

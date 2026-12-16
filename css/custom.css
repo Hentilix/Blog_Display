@@ -1,17 +1,4 @@
-/* Extend serif font stack with Noto Music for musical symbols */
-body {
-  font-family: 'Lora', 'Times New Roman', 'Noto Music', serif;
-}
-
-/* Extend sans-serif font stack for all text elements that override body */
-h1, h2, h3, h4, h5, h6,
-.navbar-custom,
-.navbar-custom .navbar-brand,
-.navbar-custom .nav li a,
-.navbar-custom .nav .navlinks-container .navlinks-children a,
-footer .copyright,
-footer div.disclaimer,
-.post-preview .post-entry,
+/* Base elements from Beautiful Hugo share the palette defined in immersive.css. */
 .blog-tags,
 .pager li a,
 .intro-header .page-heading .page-subheading,
@@ -20,35 +7,7 @@ footer div.disclaimer,
 .main-explain-area,
 div.panel-body a.list-group-item,
 .disqus-comments button {
-  font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, 'Noto Music', sans-serif;
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-  --page-bg: #f7fbff;
-  --surface: #ffffff;
-  --surface-raised: #edf5ff;
-  --text: #15283d;
-  --text-muted: #63758a;
-  --accent: #1769c2;
-  --accent-strong: #0d4f9c;
-  --accent-rgb: 23, 105, 194;
-  --border: #d8e6f5;
-  --shadow: 0 14px 36px rgba(21, 69, 119, 0.1);
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --page-bg: #0c0c0b;
-  --surface: #151411;
-  --surface-raised: #211e18;
-  --text: #f3eee2;
-  --text-muted: #b7ad99;
-  --accent: #d6ae59;
-  --accent-strong: #f0ca75;
-  --accent-rgb: 214, 174, 89;
-  --border: #49402e;
-  --shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+  font-family: var(--font-body);
 }
 
 html {
@@ -209,20 +168,25 @@ html[data-theme] pre code {
   background-color: transparent;
 }
 
-html[data-theme="dark"] pre.chroma,
-html[data-theme="dark"] .highlight {
-  color: #eee8dc;
-  background-color: #191713;
-}
-
-html[data-theme="light"] pre.chroma,
-html[data-theme="light"] .highlight {
-  color: #243348;
-  background-color: #f0f5fb;
-}
-
 html[data-theme] .share li a {
-  background-color: var(--accent);
+  background: var(--surface-raised);
+}
+
+html[data-theme] .share li i {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--accent-strong);
+}
+
+html[data-theme] .share li a:is(:hover, :focus-visible) {
+  background: var(--accent);
+}
+
+html[data-theme] .share li a:is(:hover, :focus-visible) i {
+  color: var(--page-bg);
+  transform: none;
 }
 
 html[data-theme] .intro-header:not(.big-img) .page-heading,
@@ -265,73 +229,8 @@ a,
   -webkit-tap-highlight-color: transparent;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .navbar-custom .nav > li > a,
-  .navbar-custom .nav .navlinks-children a,
-  .navbar-custom .navbar-brand,
-  .navbar-custom .avatar-img-border,
-  .post-preview,
-  .pager li a,
-  .blog-tags a,
-  .footer-links a,
-  .theme-toggle,
-  .collection-tab,
-  .collection-card {
-    transition: transform 160ms ease, outline-color 160ms ease, box-shadow 160ms ease, color 160ms ease, background-color 160ms ease;
-  }
-
-  .navbar-custom .nav > li > a:hover,
-  .navbar-custom .nav .navlinks-children a:hover,
-  .navbar-custom .navbar-brand:hover,
-  .navbar-custom .avatar-img-border:hover,
-  .post-preview:hover,
-  .pager li a:hover,
-  .blog-tags a:hover,
-  .footer-links a:hover,
-  .theme-toggle:hover,
-  .collection-tab:hover,
-  .collection-card:hover {
-    position: relative;
-    z-index: 1;
-    outline: 1px solid var(--accent);
-    outline-offset: 3px;
-    box-shadow: var(--shadow);
-    transform: scale(1.015);
-  }
-
-  html[data-theme] .main-content p a:hover,
-  html[data-theme] .blog-post a:hover {
-    text-shadow: 0 0 0.8em rgba(var(--accent-rgb), 0.38);
-  }
-
-  html[data-theme] a:hover,
-  html[data-theme] button:hover {
-    outline: 1px solid var(--accent);
-    outline-offset: 3px;
-  }
-}
-
-.theme-toggle-item {
-  display: flex;
-  align-items: center;
-}
-
-.theme-toggle {
-  min-width: 42px;
-  min-height: 42px;
-  margin: 4px 10px;
-  padding: 8px 12px;
-  color: var(--text);
-  font-size: 18px;
-  line-height: 1;
-  background: var(--surface-raised);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-}
-
-.theme-toggle:hover,
-.theme-toggle:focus-visible {
-  color: var(--accent-strong);
+a, button, summary {
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease;
 }
 
 .theme-transition__status {
@@ -344,7 +243,7 @@ a,
   display: none;
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   body.custom-cursor-active,
   body.custom-cursor-active * {
     cursor: none !important;
@@ -533,14 +432,6 @@ a,
 }
 
 @media (max-width: 767px) {
-  .theme-toggle-item {
-    justify-content: flex-start;
-  }
-
-  .theme-toggle {
-    margin: 6px 15px;
-  }
-
   .collections-page {
     padding-top: 80px;
   }
