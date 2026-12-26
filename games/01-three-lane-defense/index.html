@@ -7,16 +7,20 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>三栏守关 — AI Slop Games #01</title>
-    <script type="module" crossorigin src="./assets/index-Chf-JoIe.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CeWK6_Q-.css">
+    <script type="module" crossorigin src="./assets/index-KlDvEwu_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BXL6AMY4.css">
   </head>
   <body>
     <div id="app">
       <div id="game-shell">
         <canvas id="game-canvas"></canvas>
+        <div id="danger-vignette" class="danger-vignette"></div>
 
         <!-- HUD -->
         <div id="hud" class="hidden">
+          <div class="wave-progress-track">
+            <div id="hud-wave-progress" class="wave-progress-fill"></div>
+          </div>
           <div class="hud-top">
             <div class="hud-pill wave-pill">
               <span class="pill-label">WAVE</span>
@@ -33,19 +37,23 @@
               </div>
               <span id="hud-hp-text" class="pill-value-sm">10/10</span>
             </div>
+            <button id="btn-pause" class="icon-btn" title="暂停/继续" aria-label="暂停/继续">⏸</button>
             <button id="btn-mute" class="icon-btn" title="音效开关" aria-label="音效开关">🔊</button>
           </div>
 
           <div class="hud-sub">
-            <div class="weapon-badge">
-              <span id="hud-weapon-tier" class="weapon-tier">T0</span>
-              <span id="hud-weapon-name">单管步枪</span>
-              <span id="hud-overdrive" class="overdrive-tag hidden"></span>
+            <div class="hud-sub-row">
+              <div class="weapon-badge">
+                <span id="hud-weapon-tier" class="weapon-tier">T0</span>
+                <span id="hud-weapon-name">单管步枪</span>
+                <span id="hud-overdrive" class="overdrive-tag hidden"></span>
+              </div>
+              <div id="hud-streak" class="streak-badge hidden">🔥 0 连杀</div>
             </div>
             <div class="lane-hints">
               <span class="hint-left">⬅ 接 +1 增援</span>
-              <span class="hint-center">中路清怪</span>
-              <span class="hint-right">打爆升武器 ➡</span>
+              <span id="hud-center-hint" class="hint-center">中路清怪</span>
+              <span class="hint-right">二选一破箱 ➡</span>
             </div>
           </div>
 
@@ -55,21 +63,48 @@
           <div id="debug-panel" class="debug-panel hidden"></div>
         </div>
 
+        <!-- Pause Overlay -->
+        <div id="pause-overlay" class="overlay hidden">
+          <div class="card card-compact">
+            <div class="badge">PAUSED</div>
+            <h1>游戏已暂停</h1>
+            <p class="desc">随时深呼吸，调整走位继续守关！</p>
+            <div class="actions">
+              <button id="btn-resume" class="btn-primary">继续守关</button>
+              <button id="btn-pause-restart" class="btn-secondary">重新开始</button>
+              <button id="btn-pause-menu" class="btn-ghost">切换模式 / 返回标题</button>
+            </div>
+          </div>
+        </div>
+
         <!-- Overlay Screens -->
         <div id="overlay" class="overlay">
           <div class="card">
-            <div class="badge">AI SLOP GAMES #01</div>
+            <div class="badge">AI SLOP GAMES #01 · M3</div>
             <h1 id="overlay-title">三栏守关</h1>
             <p id="overlay-desc" class="desc">
               把推特假广告做成真游戏。<br />
-              <strong>左栏</strong>滑过去接 <code>+1</code> 堆人海，<strong>中栏</strong>守住怪潮与精英，<strong>右栏</strong>把武器箱打到 <code>0 HP</code> 瞬间质变！
+              <strong>左栏</strong>连吃 <code>+1</code> 堆人海，<strong>中栏</strong>守住怪潮与精英，<strong>右栏二选一</strong>（武器 / 强化 / 维修）打爆哪个拿哪个！
             </p>
+            <div id="mode-selector" class="mode-selector">
+              <button type="button" class="mode-card active" data-mode="classic">
+                <span class="mode-title">🎯 经典纯三栏</span>
+                <span class="mode-sub">原味硬核三路博弈</span>
+              </button>
+              <button type="button" class="mode-card" data-mode="gates">
+                <span class="mode-title">⚡ 倍增门狂暴</span>
+                <span class="mode-sub">中路 ×2/×3 穿门弹幕</span>
+              </button>
+            </div>
+            <div id="best-record-bar" class="best-record-bar hidden"></div>
+            <div id="new-record-badge" class="new-record-badge hidden">🏆 刷新个人最佳纪录！</div>
             <div id="overlay-stats" class="stats-grid hidden"></div>
             <div class="actions">
               <button id="btn-primary" class="btn-primary">开始守关</button>
               <button id="btn-secondary" class="btn-secondary hidden">进入无尽模式</button>
+              <button id="btn-back-menu" class="btn-ghost hidden">切换玩法模式</button>
             </div>
-            <div class="controls-note">操作：按住左右拖动 / 移动鼠标 / A·D 或 ←·→（自动开火）</div>
+            <div class="controls-note">触屏：单指左右滑动 · 键鼠：移动鼠标 / A·D / P 暂停</div>
           </div>
         </div>
       </div>
