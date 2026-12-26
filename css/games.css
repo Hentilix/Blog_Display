@@ -1,0 +1,249 @@
+/* Editorial games index: inherits DESIGN.md tokens from immersive.css. */
+.games-page {
+  width: var(--journal-width);
+  margin: 0 auto;
+  padding: 72px 0 96px;
+}
+
+.games-header {
+  margin-bottom: 42px;
+}
+
+.games-header__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.games-header h1 {
+  margin: 0;
+  font: 600 clamp(34px, 3.5vw, 48px)/1.35 var(--font-journal);
+  letter-spacing: .045em;
+}
+
+.games-header__dot {
+  color: var(--sun);
+  letter-spacing: 0;
+}
+
+.games-header__intro {
+  max-width: 44em;
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--text-muted);
+}
+
+.games-list {
+  border-bottom: 1px solid var(--border);
+}
+
+.game-entry {
+  min-width: 0;
+  border-top: 1px solid var(--border);
+  padding: 34px 0 28px;
+}
+
+.game-entry__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .03em;
+}
+
+.game-entry__num {
+  font: 400 26px/1 var(--font-display);
+  letter-spacing: -.03em;
+  color: var(--accent);
+}
+
+.game-entry__status {
+  color: var(--sun);
+  font-weight: 600;
+}
+
+.game-entry__body {
+  position: relative;
+  min-width: 0;
+}
+
+html[data-theme] .game-entry__link {
+  display: flow-root;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.game-entry h2 {
+  margin: 0;
+  font: 550 clamp(24px, 2.3vw, 32px)/1.45 var(--font-display);
+  overflow-wrap: anywhere;
+  transition: color .2s;
+}
+
+.game-entry__subtitle {
+  display: inline-block;
+  margin-left: 12px;
+  font: 400 15px/1.6 var(--font-body);
+  color: var(--text-muted);
+  letter-spacing: .01em;
+}
+
+.game-entry__link:hover h2 {
+  color: var(--accent);
+}
+
+.game-entry__desc {
+  max-width: 46em;
+  margin: 15px 0 0;
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--text-muted);
+}
+
+.game-entry__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.game-entry__play {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.game-entry__play svg {
+  width: 20px;
+  height: 20px;
+  transition: transform .3s var(--ease-out);
+}
+
+.game-entry__link:hover .game-entry__play {
+  color: var(--accent-strong);
+}
+
+.game-entry__link:hover .game-entry__play svg {
+  transform: translateX(4px);
+}
+
+.game-entry__link:focus-visible .game-entry__play {
+  text-decoration: underline;
+}
+
+.game-entry__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin: 18px 116px 0 0;
+  min-height: 40px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+html[data-theme] .game-entry__foot a {
+  color: var(--text-muted);
+  padding: 6px 0;
+  text-decoration: none;
+}
+
+html[data-theme] .game-entry__foot a:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
+.games-empty {
+  padding: 56px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+html.theme-changing :is(.games-list, .game-entry, .game-entry__link, .game-entry__meta, .game-entry__desc, .game-entry__specs, .game-entry__play, .game-entry__foot, .games-header__dot) {
+  transition: color .9s ease, background-color .9s ease, border-color .9s ease;
+}
+
+@media (min-width: 601px) {
+  .game-entry {
+    display: grid;
+    grid-template-columns: clamp(92px, 9vw, 122px) minmax(0, 1fr);
+    column-gap: 4%;
+    padding: 40px 0 32px;
+  }
+
+  .game-entry__meta {
+    flex-direction: column;
+    gap: 8px;
+    margin: 4px 0 0;
+  }
+
+  .game-entry__num {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 600px) {
+  .games-page {
+    padding: 44px 0 64px;
+  }
+
+  .games-header {
+    margin-bottom: 28px;
+  }
+
+  .games-header__top {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .games-header__intro {
+    font-size: 15px;
+    margin-top: 12px;
+  }
+
+  .game-entry {
+    padding: 26px 0 22px;
+  }
+
+  .game-entry h2 {
+    font-size: 22px;
+  }
+
+  .game-entry__subtitle {
+    display: block;
+    margin: 4px 0 0;
+    font-size: 13px;
+  }
+
+  .game-entry__desc {
+    font-size: 15px;
+    margin-top: 12px;
+  }
+
+  .game-entry__play {
+    position: static;
+    margin-top: 14px;
+    height: auto;
+  }
+
+  .game-entry__foot {
+    margin: 12px 0 0;
+    min-height: 0;
+  }
+}
