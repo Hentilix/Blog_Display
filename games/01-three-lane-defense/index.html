@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN" data-pagefind-ignore="all">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>三栏守关 — AI Slop Games #01</title>
+    <script type="module" crossorigin src="./assets/index-DolV1yyu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CeWK6_Q-.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-shell">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- HUD -->
+        <div id="hud" class="hidden">
+          <div class="hud-top">
+            <div class="hud-pill wave-pill">
+              <span class="pill-label">WAVE</span>
+              <span id="hud-wave" class="pill-value">1 / 10</span>
+            </div>
+            <div class="hud-pill squad-pill">
+              <span class="pill-label">小队</span>
+              <span id="hud-squad" class="pill-value">1</span>
+            </div>
+            <div class="hud-pill hp-pill">
+              <span class="pill-label">防线</span>
+              <div class="hp-bar-wrap">
+                <div id="hud-hp-fill" class="hp-bar-fill"></div>
+              </div>
+              <span id="hud-hp-text" class="pill-value-sm">10/10</span>
+            </div>
+            <button id="btn-mute" class="icon-btn" title="音效开关" aria-label="音效开关">🔊</button>
+          </div>
+
+          <div class="hud-sub">
+            <div class="weapon-badge">
+              <span id="hud-weapon-tier" class="weapon-tier">T0</span>
+              <span id="hud-weapon-name">单管步枪</span>
+              <span id="hud-overdrive" class="overdrive-tag hidden"></span>
+            </div>
+            <div class="lane-hints">
+              <span class="hint-left">⬅ 接 +1 增援</span>
+              <span class="hint-center">中路清怪</span>
+              <span class="hint-right">打爆升武器 ➡</span>
+            </div>
+          </div>
+
+          <div id="elite-banner" class="elite-banner hidden">⚠️ 精英怪来袭！碰线即团灭！</div>
+          <div id="upgrade-toast" class="upgrade-toast hidden"></div>
+          <div id="floating-layer"></div>
+          <div id="debug-panel" class="debug-panel hidden"></div>
+        </div>
+
+        <!-- Overlay Screens -->
+        <div id="overlay" class="overlay">
+          <div class="card">
+            <div class="badge">AI SLOP GAMES #01</div>
+            <h1 id="overlay-title">三栏守关</h1>
+            <p id="overlay-desc" class="desc">
+              把推特假广告做成真游戏。<br />
+              <strong>左栏</strong>滑过去接 <code>+1</code> 堆人海，<strong>中栏</strong>守住怪潮与精英，<strong>右栏</strong>把武器箱打到 <code>0 HP</code> 瞬间质变！
+            </p>
+            <div id="overlay-stats" class="stats-grid hidden"></div>
+            <div class="actions">
+              <button id="btn-primary" class="btn-primary">开始守关</button>
+              <button id="btn-secondary" class="btn-secondary hidden">进入无尽模式</button>
+            </div>
+            <div class="controls-note">操作：按住左右拖动 / 移动鼠标 / A·D 或 ←·→（自动开火）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

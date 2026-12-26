@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN" data-pagefind-ignore="all">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>AI Slop Games — 假广告真游戏合集</title>
+    <style>
+      :root {
+        --bg: #0b1020;
+        --panel: rgba(20, 28, 48, 0.88);
+        --border: rgba(148, 163, 184, 0.22);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-2: #f59e0b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.18), transparent 42%),
+          radial-gradient(circle at 85% 10%, rgba(245, 158, 11, 0.14), transparent 36%),
+          var(--bg);
+        display: flex;
+        justify-content: center;
+        padding: 28px 16px 48px;
+      }
+      main {
+        width: 100%;
+        max-width: 720px;
+      }
+      header {
+        margin-bottom: 24px;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: var(--accent);
+        background: rgba(56, 189, 248, 0.12);
+        border: 1px solid rgba(56, 189, 248, 0.28);
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: clamp(28px, 6vw, 38px);
+        line-height: 1.15;
+      }
+      .subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+      .card {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 20px;
+        transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      }
+      .card:hover,
+      .card:active {
+        transform: translateY(-2px);
+        border-color: rgba(56, 189, 248, 0.55);
+        box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+      }
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+      .tag {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent-2);
+        background: rgba(245, 158, 11, 0.14);
+        border: 1px solid rgba(245, 158, 11, 0.3);
+        padding: 3px 9px;
+        border-radius: 999px;
+      }
+      .status {
+        font-size: 12px;
+        color: #4ade80;
+      }
+      .card h2 {
+        margin: 0 0 6px;
+        font-size: 21px;
+      }
+      .card p {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: linear-gradient(135deg, #0ea5e9, #2563eb);
+        color: #fff;
+        font-weight: 700;
+        font-size: 14px;
+        padding: 10px 16px;
+        border-radius: 12px;
+      }
+      footer {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      footer a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      footer a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="eyebrow">AI SLOP GAMES</div>
+        <h1>假广告，真游戏</h1>
+        <p class="subtitle">
+          把信息流里那些看着上头、点进去全是虚假宣传的小游戏，做成打开浏览器就能爽玩的版本。
+        </p>
+      </header>
+
+      <section class="grid">
+        <a class="card" href="./01-three-lane-defense/">
+          <div class="card-top">
+            <span class="tag">#01 · THREE.JS 3D</span>
+            <span class="status">● 可玩 v1</span>
+          </div>
+          <h2>三栏守关 · Three-Lane Defense</h2>
+          <p>
+            左栏滑过去接 +1 堆人海，中栏迎战怪潮与精英，右栏打爆武器箱瞬间升阶火力。支持手机触屏拖动与桌面鼠键操作。
+          </p>
+          <span class="cta">立即开玩 →</span>
+        </a>
+      </section>
+
+      <footer>
+        <a href="https://github.com/Hentilix/AI-Slop-Games" target="_blank" rel="noopener">GitHub 源码</a>
+        <span>·</span>
+        <a href="https://hentilix.pages.dev/">返回 Hentilix 的博客</a>
+      </footer>
+    </main>
+  </body>
+</html>
