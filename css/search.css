@@ -23,17 +23,17 @@
   --pf-skeleton-shine: var(--surface);
   --pf-shadow-sm: none;
 }
-.search-page h1 { margin: 0 0 16px; font: 600 clamp(30px, 3.5vw, 42px)/1.45 var(--font-journal); }
-.search-page__intro { margin: 0 0 28px; font-size: 16px; color: var(--text-muted); line-height: 1.8; }
-.search-page pagefind-summary { display: block; margin: 24px 0 8px; }
+.search-page h1 { margin: 0 0 12px; font: 600 clamp(30px, 3.5vw, 42px)/1.28 var(--font-journal); letter-spacing: .01em; }
+.search-page__intro { max-width: 40em; max-width: var(--measure); margin: 0 0 28px; font-size: 16px; color: var(--text-muted); line-height: 1.75; text-wrap: pretty; }
+.search-page pagefind-summary { display: block; margin: 24px 0 8px; font-variant-numeric: tabular-nums; }
 /* Pagefind protects its defaults with three ID-level selectors. These scoped
    overrides keep results in the blog's flat reading layout. */
 .search-page .pf-result { padding: 24px 0 !important; border-bottom: 1px solid var(--border) !important; }
 .search-page .pf-result-card { padding: 0 !important; border: 0 !important; border-radius: 0 !important; }
-.search-page .pf-result-title { font-family: var(--font-display) !important; font-weight: 600 !important; line-height: 1.6 !important; }
+.search-page .pf-result-title { font-family: var(--font-display) !important; font-weight: 600 !important; line-height: 1.4 !important; letter-spacing: -.01em; }
 .search-page .pf-heading-chip { padding: 12px 0 !important; border: 0 !important; border-radius: 0 !important; font-size: 16px !important; }
 .search-page .pf-heading-excerpt { font-size: 15px !important; }
-.search-page :is(.pf-result-excerpt, .pf-heading-excerpt) { line-height: 1.9 !important; white-space: normal !important; display: block !important; }
+.search-page :is(.pf-result-excerpt, .pf-heading-excerpt) { max-width: 40em; max-width: var(--measure); line-height: 1.8 !important; white-space: normal !important; display: block !important; text-wrap: pretty; }
 .search-page :is(.pf-result-title, .pf-result-excerpt, .pf-heading-link, .pf-heading-excerpt) { overflow-wrap: anywhere !important; }
 .search-page mark { color: var(--text) !important; background: var(--surface-raised) !important; border-bottom: 2px solid var(--sun); }
 .search-page .pf-error,

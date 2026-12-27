@@ -38,14 +38,14 @@ html[data-theme] .collection-toolbar .collection-tab:focus-visible { outline-off
 .wall-cover.is-previewed { z-index: 4; transform: scale(1.045); }
 html[data-theme] .wall-cover:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: -4px; z-index: 5; }
 .collection-preview { position: fixed; z-index: 1040; width: min(340px, calc(100vw - 24px)); padding: 22px 24px; color: var(--text); background: var(--surface); box-shadow: var(--shadow); border-radius: 6px; overflow-wrap: anywhere; }
-.collection-preview h2 { margin: 0 0 12px; font-size: 19px; line-height: 1.5; font-weight: 500; text-wrap: pretty; }
-.collection-preview p { margin: 0; font-size: 15px; line-height: 1.85; white-space: pre-line; color: var(--text-muted); }
+.collection-preview h2 { margin: 0 0 8px; font-size: 19px; line-height: 1.38; letter-spacing: -.01em; font-weight: 600; text-wrap: balance; }
+.collection-preview p { margin: 0; font-size: 15px; line-height: 1.75; white-space: pre-line; color: var(--text-muted); text-wrap: pretty; }
 .collection-exit:focus { position: fixed; left: 16px; bottom: 16px; width: auto; height: auto; padding: 12px 16px; clip: auto; background: var(--surface); z-index: 1050; }
 .collection-reading { width: var(--reading-width); margin: 0 auto; padding: 32px 0 80px; min-height: calc(100svh - 200px); }
 .collection-return { display: inline-block; padding: 12px 0; margin-bottom: 40px; font-size: 14px; }
 .collection-reading__heading { display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: end; gap: 32px; margin-bottom: 52px; }
 .collection-reading__heading img { display: block; width: 100%; height: auto; }
-.collection-reading__heading h1 { margin: 0 0 20px; font-size: clamp(27px, 3.3vw, 42px); font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
+.collection-reading__heading h1 { margin: 0 0 14px; font-size: clamp(27px, 3.3vw, 42px); font-weight: 600; line-height: 1.28; letter-spacing: -.02em; overflow-wrap: break-word; text-wrap: balance; }
 .collection-source { display: inline-block; font-size: 14px; padding: 8px 0; }
 .collection-reading__body { min-height: 120px; }
 @media (max-width: 600px) {

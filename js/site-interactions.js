@@ -19,6 +19,10 @@
   function applyTheme(theme, persist = false) {
     const nextTheme = theme === "dark" ? "dark" : "light";
     root.dataset.theme = nextTheme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      "content",
+      nextTheme === "dark" ? "#101725" : "#faf9f6"
+    );
 
     if (themeButton) {
       const isDark = nextTheme === "dark";
