@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" data-pagefind-ignore="all">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>蚁潮像素画 · Pixel Ant Swarm</title>
+    <script type="module" crossorigin src="./assets/index-BE_3UPCo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DLLLFktN.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <div id="modal-badge" class="modal-badge">LEVEL CLEAR</div>
+          <h2 id="modal-title">关卡完成！</h2>
+          <div id="modal-stars" class="modal-stars">★★★</div>
+          <p id="modal-desc" class="modal-desc"></p>
+          <div id="modal-stats" class="modal-stats"></div>
+          <div id="modal-actions" class="modal-actions"></div>
+        </div>
+      </div>
+
+      <div id="level-drawer" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card drawer-card">
+          <div class="drawer-header">
+            <h2>选择像素画关卡</h2>
+            <button id="drawer-close" class="icon-btn" aria-label="关闭">✕</button>
+          </div>
+          <div id="level-list" class="level-list"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-pagefind-ignore="all">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>爬塔算术战力 · Tower Math</title>
+    <script type="module" crossorigin src="./assets/index-jj9hXQ-9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C2e4QzF6.css">
+  </head>
+  <body>
+    <div id="app">
+      <div class="game-shell">
+        <header class="top-bar">
+          <div class="stage-info">
+            <button id="btn-levels" class="pill-btn" title="选择关卡">
+              <span id="stage-badge">第 1 关</span>
+              <span class="caret">▾</span>
+            </button>
+            <span id="stage-name" class="stage-name">试炼石塔</span>
+          </div>
+          <div class="top-actions">
+            <button id="btn-endless" class="pill-btn accent-btn" title="无尽爬塔模式">无尽塔</button>
+            <button id="btn-mute" class="icon-btn" title="音效开关" aria-label="音效开关">🔊</button>
+          </div>
+        </header>
+
+        <div class="canvas-wrap">
+          <canvas id="game-canvas"></canvas>
+          <div id="toast" class="toast hidden"></div>
+        </div>
+
+        <footer class="bottom-bar">
+          <button id="btn-undo" class="action-btn" disabled>
+            <span class="btn-icon">↩</span>
+            <span>撤销</span>
+          </button>
+          <button id="btn-hint" class="action-btn hint-btn">
+            <span class="btn-icon">💡</span>
+            <span>提示</span>
+          </button>
+          <button id="btn-retry" class="action-btn">
+            <span class="btn-icon">↻</span>
+            <span>重开</span>
+          </button>
+        </footer>
+      </div>
+
+      <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <div id="modal-badge" class="modal-badge">VICTORY</div>
+          <h2 id="modal-title">塔楼征服！</h2>
+          <div id="modal-stars" class="modal-stars">★★★</div>
+          <p id="modal-desc" class="modal-desc"></p>
+          <div id="modal-stats" class="modal-stats"></div>
+          <div id="modal-actions" class="modal-actions"></div>
+        </div>
+      </div>
+
+      <div id="level-drawer" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card drawer-card">
+          <div class="drawer-header">
+            <h2>战役关卡 · Campaign</h2>
+            <button id="drawer-close" class="icon-btn" aria-label="关闭">✕</button>
+          </div>
+          <div id="level-list" class="level-list"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

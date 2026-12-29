@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" data-pagefind-ignore="all">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>地牢拉针解谜 · Dungeon Pin Pull</title>
+    <script type="module" crossorigin src="./assets/index-CjHSwvMG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-cRJXZ9WD.css">
+  </head>
+  <body>
+    <div id="app">
+      <div class="stage-shell">
+        <canvas id="game-canvas" width="420" height="760"></canvas>
+
+        <div class="hud-top">
+          <button id="btn-levels" class="hud-btn" title="选择关卡">☰ 关卡</button>
+          <div class="hud-title-wrap">
+            <div id="hud-level-badge" class="hud-level-badge">LEVEL 1 / 8</div>
+            <div id="hud-level-name" class="hud-level-name">黄金还是岩浆</div>
+          </div>
+          <div class="hud-right">
+            <button id="btn-audio" class="hud-icon-btn" title="开关音效" aria-label="音效">🔊</button>
+            <button id="btn-retry" class="hud-icon-btn" title="重玩 (R)" aria-label="重玩">↻</button>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div id="hud-objective" class="hud-objective">拉动金色插销，让金币落到勇者身边</div>
+          <div class="hud-bottom-actions">
+            <button id="btn-hint" class="hud-btn hint-btn" title="提示下一步">💡 提示</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <div id="modal-badge" class="modal-badge">VICTORY</div>
+          <h2 id="modal-title">宝藏到手！</h2>
+          <p id="modal-desc" class="modal-desc"></p>
+          <div id="modal-stats" class="modal-stats"></div>
+          <div id="modal-actions" class="modal-actions"></div>
+        </div>
+      </div>
+
+      <div id="level-drawer" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card drawer-card">
+          <div class="drawer-header">
+            <h2>地牢关卡选择</h2>
+            <button id="drawer-close" class="hud-icon-btn" aria-label="关闭">✕</button>
+          </div>
+          <div id="level-list" class="level-list"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
