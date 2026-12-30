@@ -2,7 +2,6 @@
   const root = document.documentElement;
   const themeButton = document.getElementById("theme-toggle");
   const transitionStatus = document.getElementById("theme-transition-status");
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let themeTimer = 0;
 
@@ -21,7 +20,7 @@
     root.dataset.theme = nextTheme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute(
       "content",
-      nextTheme === "dark" ? "#101725" : "#faf9f6"
+      nextTheme === "dark" ? "#111113" : "#F5F5F7"
     );
 
     if (themeButton) {
@@ -59,7 +58,7 @@
     if (transitionStatus) {
       transitionStatus.textContent = nextTheme === "dark" ? "已切换到夜间模式。" : "已切换到白天模式。";
     }
-    if (!reducedMotion.matches) themeTimer = window.setTimeout(finishThemeTransition, 950);
+    if (!reducedMotion.matches) themeTimer = window.setTimeout(finishThemeTransition, 300);
   });
   reducedMotion.addEventListener("change", () => {
     if (reducedMotion.matches) finishThemeTransition();
@@ -125,145 +124,5 @@
     const hashCategory = window.location.hash.slice(1);
     const initialTab = tabs.find((tab) => tab.dataset.category === hashCategory) || tabs[0];
     activateTab(initialTab, false);
-
-    const collator = new Intl.Collator("zh-CN", { numeric: true, sensitivity: "base" });
-    panels.forEach((panel) => {
-      const grid = panel.querySelector(".collection-grid");
-      if (!grid) return;
-      Array.from(grid.querySelectorAll(".collection-entry"))
-        .sort((a, b) => collator.compare(a.dataset.title || "", b.dataset.title || ""))
-        .forEach((card) => grid.appendChild(card));
-    });
   }
-
-  const cursor = document.getElementById("star-cursor");
-  const canvas = document.getElementById("star-trail");
-  const context = canvas?.getContext("2d");
-
-  if (!cursor || !canvas || !context) return;
-
-  document.body.classList.toggle("custom-cursor-active", finePointer.matches && !reducedMotion.matches);
-
-  let width = 0;
-  let height = 0;
-  let pixelRatio = 1;
-  let previousX = null;
-  let previousY = null;
-  let lastSpawn = 0;
-  let animationFrame = 0;
-  const stars = [];
-  const interactiveSelector = "a, button, summary, [role='button'], input[type='button'], input[type='submit'], .post-preview, .collection-card";
-  const textEntrySelector = "iframe, textarea, [contenteditable='true'], input:not([type='button']):not([type='submit']):not([type='reset']):not([type='checkbox']):not([type='radio']):not([type='range'])";
-
-  function resizeCanvas() {
-    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = Math.round(width * pixelRatio);
-    canvas.height = Math.round(height * pixelRatio);
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-  }
-
-  function addStar(x, y) {
-    stars.push({
-      x,
-      y,
-      driftX: (Math.random() - 0.5) * 0.36,
-      driftY: -0.24 - Math.random() * 0.42,
-      size: 1 + Math.random() * 2.1,
-      life: 1,
-      decay: 0.018 + Math.random() * 0.016,
-    });
-    if (stars.length > 34) stars.splice(0, stars.length - 34);
-  }
-
-  function drawStar(star) {
-    const points = 4;
-    const innerRadius = star.size * 0.28;
-    context.beginPath();
-    for (let index = 0; index < points * 2; index += 1) {
-      const radius = index % 2 === 0 ? star.size : innerRadius;
-      const angle = (Math.PI * index) / points - Math.PI / 2;
-      const x = star.x + Math.cos(angle) * radius;
-      const y = star.y + Math.sin(angle) * radius;
-      if (index === 0) context.moveTo(x, y);
-      else context.lineTo(x, y);
-    }
-    context.closePath();
-    context.globalAlpha = Math.max(0, star.life);
-    context.fill();
-  }
-
-  function animate() {
-    context.clearRect(0, 0, width, height);
-    context.fillStyle = getComputedStyle(root).getPropertyValue("--accent-strong").trim();
-
-    for (let index = stars.length - 1; index >= 0; index -= 1) {
-      const star = stars[index];
-      star.x += star.driftX;
-      star.y += star.driftY;
-      star.life -= star.decay;
-      if (star.life <= 0) {
-        stars.splice(index, 1);
-        continue;
-      }
-      drawStar(star);
-    }
-
-    context.globalAlpha = 1;
-    if (stars.length) animationFrame = window.requestAnimationFrame(animate);
-    else animationFrame = 0;
-  }
-
-  function startAnimation() {
-    if (!animationFrame) animationFrame = window.requestAnimationFrame(animate);
-  }
-
-  resizeCanvas();
-  window.addEventListener("resize", resizeCanvas, { passive: true });
-  function syncCursorMotion() {
-    const enabled = finePointer.matches && !reducedMotion.matches && !document.hidden;
-    document.body.classList.toggle("custom-cursor-active", enabled);
-    if (!enabled) {
-      cancelAnimationFrame(animationFrame);
-      animationFrame = 0;
-      stars.length = 0;
-      context.clearRect(0, 0, width, height);
-      cursor.classList.remove("is-visible", "is-interactive");
-    }
-  }
-  reducedMotion.addEventListener("change", syncCursorMotion);
-  finePointer.addEventListener("change", syncCursorMotion);
-  document.addEventListener("visibilitychange", syncCursorMotion);
-
-  window.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse" || reducedMotion.matches || !finePointer.matches || document.hidden) return;
-
-    const target = event.target instanceof Element ? event.target : null;
-    if (target?.closest(textEntrySelector)) {
-      cursor.classList.remove("is-visible", "is-interactive");
-      return;
-    }
-
-    cursor.classList.add("is-visible");
-    cursor.classList.toggle("is-interactive", Boolean(target?.closest(interactiveSelector)));
-    cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
-
-    const now = performance.now();
-    const distance = previousX === null ? Infinity : Math.hypot(event.clientX - previousX, event.clientY - previousY);
-    if (distance >= 9 && now - lastSpawn >= 18) {
-      addStar(event.clientX, event.clientY);
-      previousX = event.clientX;
-      previousY = event.clientY;
-      lastSpawn = now;
-      startAnimation();
-    }
-  }, { passive: true });
-
-  document.documentElement.addEventListener("pointerleave", () => {
-    cursor.classList.remove("is-visible", "is-interactive");
-  });
-
 })();

@@ -3,6 +3,27 @@
   const toc = document.querySelector('.article-toc');
   if (!content || !toc) return;
 
+  // Keep the source whitespace when copying Chroma output.
+  for (const code of content.querySelectorAll('.highlight code[data-lang]')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy-code';
+    button.textContent = '复制';
+    button.addEventListener('click', async () => {
+      const source = code.cloneNode(true);
+      source.querySelectorAll('.ln, .lnt').forEach(line => line.remove());
+      try {
+        await navigator.clipboard.writeText(source.textContent);
+        button.textContent = '已复制';
+      } catch (error) {
+        button.textContent = '复制失败';
+        console.error(error);
+      }
+      setTimeout(() => { button.textContent = '复制'; }, 1500);
+    });
+    code.closest('.highlight').append(button);
+  }
+
   let headings = [...content.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter(heading =>
     heading.textContent.trim() && !heading.closest('pre, code, nav, [hidden], [aria-hidden="true"], [data-toc-ignore]')
   );
